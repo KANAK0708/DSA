@@ -1,17 +1,21 @@
 class Solution {
 public:
     vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
-           std::unordered_set<int> set1(nums1.begin(), nums1.end());
-        std::unordered_set<int> set2(nums2.begin(), nums2.end());
+        unordered_set<int>st;
+        unordered_set<int>result;
 
-        std::vector<int> result;
-        for (const auto& num : set1) {
-            if (set2.find(num) != set2.end()) {
-                result.push_back(num);
+        for(int i=0;i<nums2.size();i++){
+            st.insert(nums2[i]);
+        }
+
+        for(int i=0;i<nums1.size();i++){
+            if(st.find(nums1[i]) != st.end()){
+                result.insert(nums1[i]);
+
             }
         }
 
-        return result;
+        return vector<int>(result.begin(),result.end());
 
 
     }
